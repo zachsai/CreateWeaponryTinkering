@@ -5,36 +5,30 @@
   "item.create_wt.iron_hammer": "Iron Hammer",
   "item.create_wt.diamond_hammer": "Diamond Hammer",
   "item.create_wt.netherite_hammer": "Netherite Hammer",
-
   "item.create_wt.wooden_glaive": "Wooden Glaive",
   "item.create_wt.stone_glaive": "Stone Glaive",
   "item.create_wt.golden_glaive": "Golden Glaive",
   "item.create_wt.iron_glaive": "Iron Glaive",
   "item.create_wt.diamond_glaive": "Diamond Glaive",
   "item.create_wt.netherite_glaive": "Netherite Glaive",
-
   "item.create_wt.wooden_katana": "Wooden Katana",
   "item.create_wt.stone_katana": "Stone Katana",
   "item.create_wt.golden_katana": "Golden Katana",
   "item.create_wt.iron_katana": "Iron Katana",
   "item.create_wt.diamond_katana": "Diamond Katana",
   "item.create_wt.netherite_katana": "Netherite Katana",
-
-
   "item.create_wt.wooden_mountain_axe": "Wooden Mountain Axe",
   "item.create_wt.stone_mountain_axe": "Stone Mountain Axe",
   "item.create_wt.golden_mountain_axe": "Golden Mountain Axe",
   "item.create_wt.iron_mountain_axe": "Iron Mountain Axe",
   "item.create_wt.diamond_mountain_axe": "Diamond Mountain Axe",
   "item.create_wt.netherite_mountain_axe": "Netherite Mountain Axe",
-
   "item.create_wt.wooden_mace": "Wooden Mace",
   "item.create_wt.stone_mace": "Stone Mace",
   "item.create_wt.golden_mace": "Golden Mace",
   "item.create_wt.iron_mace": "Iron Mace",
   "item.create_wt.diamond_mace": "Diamond Mace",
   "item.create_wt.netherite_mace": "Netherite Mace",
-
   "item.create_wt.molten_gold_bucket": "Molten Gold Bucket",
   "item.create_wt.molten_iron_bucket": "Molten Iron Bucket",
   "item.create_wt.molten_aquite_bucket": "Molten Aquite Bucket",
@@ -51,7 +45,6 @@
   "item.create_wt.molten_calorite_bucket": "Molten Calorite Bucket",
   "item.create_wt.molten_desh_bucket": "Molten Desh Bucket",
   "item.create_wt.molten_ostrum_bucket": "Molten Ostrum Bucket",
-
   "fluid_type.create_wt.molten_gold_fluid": "Molten Gold",
   "fluid_type.create_wt.molten_iron_fluid": "Molten Iron",
   "fluid_type.create_wt.molten_aquite_fluid": "Molten Aquite",
@@ -68,7 +61,6 @@
   "fluid_type.create_wt.molten_calorite_fluid": "Molten Calorite",
   "fluid_type.create_wt.molten_desh_fluid": "Molten Desh",
   "fluid_type.create_wt.molten_ostrum_fluid": "Molten Ostrum",
-
   "item.create_wt.blank_pattern": "Blank Pattern",
   "item.create_wt.ingot_pattern": "Ingot Pattern",
   "item.create_wt.gem_pattern": "Gem Pattern",
@@ -81,112 +73,92 @@
   "item.create_wt.glaive_head_pattern": "Glaive Head Pattern",
   "item.create_wt.katana_head_pattern": "Katana Head Pattern",
   "item.create_wt.mace_head_pattern": "Mace Head Pattern",
-
-
   "item.create_wt.steel_pickaxe_head": "Steel Pickaxe Head",
   "item.create_wt.steel_axe_head": "Steel Axe Head",
   "item.create_wt.steel_hoe_head": "Steel Hoe Head",
   "item.create_wt.steel_sword_head": "Steel Sword Head",
   "item.create_wt.steel_shovel_head": "Steel Shovel Head",
-
   "item.create_wt.brass_pickaxe_head": "Brass Pickaxe Head",
   "item.create_wt.brass_axe_head": "Brass Axe Head",
   "item.create_wt.brass_hoe_head": "Brass Hoe Head",
   "item.create_wt.brass_sword_head": "Brass Sword Head",
   "item.create_wt.brass_shovel_head": "Brass Shovel Head",
-
   "item.create_wt.zinc_pickaxe_head": "Zinc Pickaxe Head",
   "item.create_wt.zinc_axe_head": "Zinc Axe Head",
   "item.create_wt.zinc_hoe_head": "Zinc Hoe Head",
   "item.create_wt.zinc_sword_head": "Zinc Sword Head",
   "item.create_wt.zinc_shovel_head": "Zinc Shovel Head",
-
   "item.create_wt.iron_pickaxe_head": "Iron Pickaxe Head",
   "item.create_wt.iron_axe_head": "Iron Axe Head",
   "item.create_wt.iron_hoe_head": "Iron Hoe Head",
   "item.create_wt.iron_sword_head": "Iron Sword Head",
   "item.create_wt.iron_shovel_head": "Iron Shovel Head",
-
   "item.create_wt.golden_pickaxe_head": "Gold Pickaxe Head",
   "item.create_wt.golden_axe_head": "Gold Axe Head",
   "item.create_wt.golden_hoe_head": "Gold Hoe Head",
   "item.create_wt.golden_sword_head": "Gold Sword Head",
   "item.create_wt.golden_shovel_head": "Gold Shovel Head",
-
   "item.create_wt.diamond_pickaxe_head": "Diamond Pickaxe Head",
   "item.create_wt.diamond_axe_head": "Diamond Axe Head",
   "item.create_wt.diamond_hoe_head": "Diamond Hoe Head",
   "item.create_wt.diamond_sword_head": "Diamond Sword Head",
   "item.create_wt.diamond_shovel_head": "Diamond Shovel Head",
-
   "item.create_wt.netherite_pickaxe_head": "Netherite Pickaxe Head",
   "item.create_wt.netherite_axe_head": "Netherite Axe Head",
   "item.create_wt.netherite_hoe_head": "Netherite Hoe Head",
   "item.create_wt.netherite_sword_head": "Netherite Sword Head",
   "item.create_wt.netherite_shovel_head": "Netherite Shovel Head",
-
   "item.create_wt.copper_pickaxe_head": "Copper Pickaxe Head",
   "item.create_wt.copper_axe_head": "Copper Axe Head",
   "item.create_wt.copper_hoe_head": "Copper Hoe Head",
   "item.create_wt.copper_sword_head": "Copper Sword Head",
   "item.create_wt.copper_shovel_head": "Copper Shovel Head",
-
   "item.create_wt.calorite_pickaxe_head": "Calorite Pickaxe Head",
   "item.create_wt.calorite_axe_head": "Calorite Axe Head",
   "item.create_wt.calorite_hoe_head": "Calorite Hoe Head",
   "item.create_wt.calorite_sword_head": "Calorite Sword Head",
   "item.create_wt.calorite_shovel_head": "Calorite Shovel Head",
-
   "item.create_wt.aquite_pickaxe_head": "Aquite Pickaxe Head",
   "item.create_wt.aquite_axe_head": "Aquite Axe Head",
   "item.create_wt.aquite_hoe_head": "Aquite Hoe Head",
   "item.create_wt.aquite_sword_head": "Aquite Sword Head",
   "item.create_wt.aquite_shovel_head": "Aquite Shovel Head",
-
   "item.create_wt.charoite_pickaxe_head": "Charoite Pickaxe Head",
   "item.create_wt.charoite_axe_head": "Charoite Axe Head",
   "item.create_wt.charoite_hoe_head": "Charoite Hoe Head",
   "item.create_wt.charoite_sword_head": "Charoite Sword Head",
   "item.create_wt.charoite_shovel_head": "Charoite Shovel Head",
-
   "item.create_wt.desh_pickaxe_head": "Desh Pickaxe Head",
   "item.create_wt.desh_axe_head": "Desh Axe Head",
   "item.create_wt.desh_hoe_head": "Desh Hoe Head",
   "item.create_wt.desh_sword_head": "Desh Sword Head",
   "item.create_wt.desh_shovel_head": "Desh Shovel Head",
-
   "item.create_wt.diopside_pickaxe_head": "Diopside Pickaxe Head",
   "item.create_wt.diopside_axe_head": "Diopside Axe Head",
   "item.create_wt.diopside_hoe_head": "Diopside Hoe Head",
   "item.create_wt.diopside_sword_head": "Diopside Sword Head",
   "item.create_wt.diopside_shovel_head": "Diopside Shovel Head",
-
   "item.create_wt.horizonite_pickaxe_head": "Horizonite Pickaxe Head",
   "item.create_wt.horizonite_axe_head": "Horizonite Axe Head",
   "item.create_wt.horizonite_hoe_head": "Horizonite Hoe Head",
   "item.create_wt.horizonite_sword_head": "Horizonite Sword Head",
   "item.create_wt.horizonite_shovel_head": "Horizonite Shovel Head",
-
   "item.create_wt.ostrum_pickaxe_head": "Ostrum Pickaxe Head",
   "item.create_wt.ostrum_axe_head": "Ostrum Axe Head",
   "item.create_wt.ostrum_hoe_head": "Ostrum Hoe Head",
   "item.create_wt.ostrum_sword_head": "Ostrum Sword Head",
   "item.create_wt.ostrum_shovel_head": "Ostrum Shovel Head",
-
   "item.create_wt.pyrope_pickaxe_head": "Pyrope Pickaxe Head",
   "item.create_wt.pyrope_axe_head": "Pyrope Axe Head",
   "item.create_wt.pyrope_hoe_head": "Pyrope Hoe Head",
   "item.create_wt.pyrope_sword_head": "Pyrope Sword Head",
   "item.create_wt.pyrope_shovel_head": "Pyrope Shovel Head",
-
   "item.create_wt.ventium_pickaxe_head": "Ventium Pickaxe Head",
   "item.create_wt.ventium_axe_head": "Ventium Axe Head",
   "item.create_wt.ventium_hoe_head": "Ventium Hoe Head",
   "item.create_wt.ventium_sword_head": "Ventium Sword Head",
   "item.create_wt.ventium_shovel_head": "Ventium Shovel Head",
-
   "item.create_wt.handle": "Handle",
-
   "item.create_wt.netherite_mace_head": "Netherite Mace Head",
   "item.create_wt.netherite_hammer_head": "Netherite Hammer Head",
   "item.create_wt.netherite_katana_head": "Netherite Katana Head",
@@ -247,7 +219,6 @@
   "item.create_wt.golden_hammer_head": "Golden Hammer Head",
   "item.create_wt.golden_katana_head": "Golden Katana Head",
   "item.create_wt.golden_glaive_head": "Golden Glaive Head",
-
   "item.create_wt.copper_hammer": "Copper Hammer",
   "item.create_wt.aquite_hammer": "Aquite Hammer",
   "item.create_wt.zinc_hammer": "Zinc Hammer",
@@ -259,7 +230,6 @@
   "item.create_wt.diopside_hammer": "Diopside Hammer",
   "item.create_wt.desh_hammer": "Desh Hammer",
   "item.create_wt.calorite_hammer": "Calorite Hammer",
-
   "item.create_wt.copper_katana": "Copper Katana",
   "item.create_wt.aquite_katana": "Aquite Katana",
   "item.create_wt.zinc_katana": "Zinc Katana",
@@ -271,7 +241,6 @@
   "item.create_wt.diopside_katana": "Diopside Katana",
   "item.create_wt.desh_katana": "Desh Katana",
   "item.create_wt.calorite_katana": "Calorite Katana",
-
   "item.create_wt.copper_glaive": "Copper Glaive",
   "item.create_wt.aquite_glaive": "Aquite Glaive",
   "item.create_wt.zinc_glaive": "Zinc Glaive",
@@ -283,7 +252,6 @@
   "item.create_wt.diopside_glaive": "Diopside Glaive",
   "item.create_wt.desh_glaive": "Desh Glaive",
   "item.create_wt.calorite_glaive": "Calorite Glaive",
-
   "item.create_wt.copper_mace": "Copper Mace",
   "item.create_wt.aquite_mace": "Aquite Mace",
   "item.create_wt.zinc_mace": "Zinc Mace",
@@ -295,15 +263,26 @@
   "item.create_wt.diopside_mace": "Diopside Mace",
   "item.create_wt.desh_mace": "Desh Mace",
   "item.create_wt.calorite_mace": "Calorite Mace",
-
   "item.create_wt.tiny_iron_pickaxe": "Tiny Iron Pickaxe",
   "item.create_wt.tiny_diamond_pickaxe": "Tiny Diamond Pickaxe",
   "item.create_wt.diamond_nugget": "Diamond Nugget",
-
-
   "item.create_wt.tiny_iron_pickaxe.tooltip": "This item is needed in the progression of unlocking molten metals. It has the same characteristics as it's normal version, minus durability",
   "item.create_wt.tiny_diamond_pickaxe.tooltip": "This item is needed in the progression of unlocking molten metals. It has the same characteristics as it's normal version, minus durability",
-
   "creativetab.create_wt_tab": "Create: Weaponry Tinkering",
-  "creativetab.create_wt_weapon_tab": "Create: Weaponry Tinkering Weapons"
+  "creativetab.create_wt_weapon_tab": "Create: Weaponry Tinkering Weapons",
+  "block.create_wt.molten_gold_block": "Molten Gold",
+  "block.create_wt.molten_iron_block": "Molten Iron",
+  "block.create_wt.molten_aquite_block": "Molten Aquite",
+  "block.create_wt.molten_charoite_block": "Molten Charoite",
+  "block.create_wt.molten_diopside_block": "Molten Diopside",
+  "block.create_wt.molten_pyrope_block": "Molten Pyrope",
+  "block.create_wt.molten_horizonite_block": "Molten Horizonite",
+  "block.create_wt.molten_brass_block": "Molten Brass",
+  "block.create_wt.molten_copper_block": "Molten Copper",
+  "block.create_wt.molten_diamond_block": "Molten Diamond",
+  "block.create_wt.molten_netherite_block": "Molten Netherite",
+  "block.create_wt.molten_steel_block": "Molten Steel",
+  "block.create_wt.molten_zinc_block": "Molten Zinc",
+  "block.create_wt.molten_calorite_block": "Molten Calorite",
+  "block.create_wt.molten_desh_block": "Molten Desh"
 }
