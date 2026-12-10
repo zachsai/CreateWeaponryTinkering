@@ -1,8 +1,13 @@
 {
   "replace": false,
   "values": [
-    { "required": false, "id": "create_wt:stone_sword_head"},
-    { "required": false, "id": "#create_wt:strong_heads/sword"}
-
+    {
+      "required": false,
+      "id": "create_wt:stone_sword_head"
+    },
+    {
+      "required": false,
+      "id": "#create_wt:strong_heads/sword"
+    }
   ]
 }

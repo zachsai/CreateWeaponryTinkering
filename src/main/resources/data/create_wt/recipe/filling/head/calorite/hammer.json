@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "create_wt:config",
+      "config": "feature.enableHammers"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "create_wt:hammer_head_pattern"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 300,
+      "fluid": "create_wt:molten_calorite"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_wt:calorite_hammer_head"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "create_wt:config",
+      "config": "enableVanillaRecipeOverwrite",
+      "value": false
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "tag": "c:rods/wooden"
+    },
+    "X": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "pattern": [
+    "XX",
+    " #",
+    " #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:diamond_hoe"
+  }
+}

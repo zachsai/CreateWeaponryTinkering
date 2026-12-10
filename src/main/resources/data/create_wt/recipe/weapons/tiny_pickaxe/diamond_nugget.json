@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "create_wt:config",
+      "config": "feature.enableTinyTools"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "c:gems/diamond"
+    }
+  ],
+  "result": {
+    "id": "create_wt:diamond_nugget",
+    "count": 9
+  }
+}

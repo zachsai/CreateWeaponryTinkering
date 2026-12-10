@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "create_wt:config",
+      "config": "feature.enableMaces"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " ##",
+    " # ",
+    "#/ "
+  ],
+  "key": {
+    "#": {
+      "tag": "c:cobblestones"
+    },
+    "/": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "create_wt:stone_mace",
+    "count": 1
+  }
+}

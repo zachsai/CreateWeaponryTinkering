@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "create_wt:config",
+      "config": "feature.enableGlaives"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "create_wt:glaive_head_pattern"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 300,
+      "fluid": "create_wt:molten_brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_wt:brass_glaive_head"
+    }
+  ]
+}
