@@ -17,7 +17,7 @@ There is no shared main; the default branch is `1.21.1-neoforge`.
 |---|---|---|---|
 | `1.20.1-forge` | Forge | `create_wt` | **Complete, released** (~29 classes: items, fluids, tiers, JEI, loot) |
 | `1.19.2-forge` | Forge | `create_weaponry` | Complete, released. **Hard-depends on cp_tweaks** (Create Planetary Tweaks — `WeaponTiers` imports its classes; it shares the `net.celsiusqc` package root, so import scans miss it) |
-| `1.21.1-neoforge` | NeoForge | `create_wt` | **Unfinished port**: assets only; Java is still the MDK template — no items are registered, in-game you only see "Example Mod Tab" |
+| `1.21.1-neoforge` | NeoForge | `create_wt` | **Port of 1.20.1 1.0.9** (branch `port/1.21.1-neoforge-items`): same registry IDs, recipes in 1.21 format (`data/*/recipe/`, `neoforge:conditions`, `c:` tags). No compile dep on Create; `./gradlew runClient -PwithCreate` adds it for dev |
 | `1.20.1-fabric` | Fabric | `create_wt` | Different scope: blocks/fluids only, **no weapons at all** |
 
 Weapon/head texture PNGs are byte-identical across the three weapon-bearing branches — art changes
