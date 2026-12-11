@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "neoforge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/netherite_katana_gui"
+    "layer0": "create_wt:item/weapons/katana/netherite"
   },
   "base": {
     "parent": "create_wt:item/netherite_katana_handheld"

@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "neoforge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/diamond_mace_gui"
+    "layer0": "create_wt:item/weapons/mace/diamond"
   },
   "base": {
     "parent": "create_wt:item/diamond_mace_handheld"

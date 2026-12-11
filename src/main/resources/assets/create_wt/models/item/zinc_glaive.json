@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "neoforge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/zinc_glaive_gui"
+    "layer0": "create_wt:item/weapons/glaive/zinc"
   },
   "base": {
     "parent": "create_wt:item/zinc_glaive_handheld"
