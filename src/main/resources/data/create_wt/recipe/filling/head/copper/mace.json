@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "create_wt:config",
+      "config": "feature.enableMaces"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "create_wt:mace_head_pattern"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 300,
+      "fluid": "create_wt:molten_copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_wt:copper_mace_head"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "create_wt:config",
+      "config": "feature.enableKatanas"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_wt:handle"
+    },
+    {
+      "item": "create_wt:horizonite_katana_head"
+    }
+  ],
+  "result": {
+    "id": "create_wt:horizonite_katana"
+  }
+}

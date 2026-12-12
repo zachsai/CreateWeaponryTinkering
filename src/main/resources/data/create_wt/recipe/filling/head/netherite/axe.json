@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "create_wt:axe_head_pattern"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 300,
+      "fluid": "create_wt:molten_netherite"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_wt:netherite_axe_head"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "parent": "forge:item/bucket",
-  "loader": "forge:fluid_container",
+  "parent": "neoforge:item/bucket",
+  "loader": "neoforge:fluid_container",
   "textures": {
     "base": "item/bucket",
     "fluid": "create_wt:item/buckets/drip_bucket"

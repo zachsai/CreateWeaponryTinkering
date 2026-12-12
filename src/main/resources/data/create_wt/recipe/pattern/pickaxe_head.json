@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "create_wt:blank_pattern"
+  },
+  "result": {
+    "id": "create_wt:pickaxe_head_pattern",
+    "count": 1
+  }
+}

@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:item/handheld",
-  "loader": "forge:separate_transforms",
+  "loader": "neoforge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/iron_mace_gui"
+    "layer0": "create_wt:item/weapons/mace/iron"
   },
   "base": {
     "parent": "create_wt:item/iron_mace_handheld"

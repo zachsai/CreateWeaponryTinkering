@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:item/handheld",
-  "loader": "forge:separate_transforms",
+  "loader": "neoforge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/diamond_katana_gui"
+    "layer0": "create_wt:item/weapons/katana/diamond"
   },
   "base": {
     "parent": "create_wt:item/diamond_katana_handheld"

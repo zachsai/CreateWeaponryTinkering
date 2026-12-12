@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "create_wt:sword_head_pattern"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 200,
+      "fluid": "create_wt:molten_brass"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_wt:brass_sword_head"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "create_wt:tiny_iron_pickaxe",
+    "create_wt:tiny_diamond_pickaxe"
+  ]
+}
