@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "forge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/charoite_katana_gui"
+    "layer0": "create_wt:item/weapons/katana/charoite"
   },
   "base": {
     "parent": "create_wt:item/charoite_katana_handheld"

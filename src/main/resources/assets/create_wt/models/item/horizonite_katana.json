@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "forge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/horizonite_katana_gui"
+    "layer0": "create_wt:item/weapons/katana/horizonite"
   },
   "base": {
     "parent": "create_wt:item/horizonite_katana_handheld"
