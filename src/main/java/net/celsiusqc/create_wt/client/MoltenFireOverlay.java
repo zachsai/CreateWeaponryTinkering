@@ -10,9 +10,6 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import net.celsiusqc.create_wt.CreateWeaponryTinkering;
 import net.celsiusqc.create_wt.fluid.BaseFluidType;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
@@ -43,6 +40,7 @@ public final class MoltenFireOverlay {
         if (event.getOverlayType() != RenderBlockScreenEffectEvent.OverlayType.FIRE) return;
         BaseFluidType molten = findMoltenFluid(event.getPlayer());
         if (molten == null) return; // normal fire and vanilla lava stay vanilla
+        if (MoltenFireShader.get() == null) return; // shader failed to load: fall back to the normal fire
         event.setCanceled(true);
         renderFire(event.getPoseStack(), colourOf(molten));
     }
@@ -79,20 +77,19 @@ public final class MoltenFireOverlay {
     }
 
     /**
-     * Same quads and sprite as vanilla's fire overlay (ScreenEffectRenderer#renderFire). It uses vanilla's
-     * luminance shader, which reads the flame's brightness only, so the colour comes purely from the fluid.
+     * Same quads, sprite and render state as vanilla's fire overlay (ScreenEffectRenderer#renderFire), but drawn
+     * with this mod's molten_fire shader: transparent parts of the fire sprite are cut out like vanilla, and the
+     * flames are recoloured from their brightness only, so the colour comes purely from the fluid.
      */
     private static void renderFire(PoseStack poseStack, Vector3f colour) {
-        Minecraft mc = Minecraft.getInstance();
         float fogStart = RenderSystem.getShaderFogStart();
         try {
-            RenderSystem.setShader(GameRenderer::getRendertypeTextIntensityShader);
+            RenderSystem.setShader(MoltenFireShader::get);
             RenderSystem.setShaderFogStart(Float.MAX_VALUE);
             RenderSystem.depthFunc(519);
             RenderSystem.depthMask(false);
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
-            mc.gameRenderer.lightTexture().turnOnLightLayer();
 
             TextureAtlasSprite sprite = ModelBakery.FIRE_1.sprite();
             RenderSystem.setShaderTexture(0, sprite.atlasLocation());
@@ -109,7 +106,7 @@ public final class MoltenFireOverlay {
                 poseStack.translate((float) (-(i * 2 - 1)) * 0.24F, -0.3F, 0.0F);
                 poseStack.mulPose(Axis.YP.rotationDegrees((float) (i * 2 - 1) * 10.0F));
                 Matrix4f pose = poseStack.last().pose();
-                BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP);
+                BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
                 vertex(buffer, pose, -0.5F, -0.5F, u1, v1, colour);
                 vertex(buffer, pose, 0.5F, -0.5F, u0, v1, colour);
                 vertex(buffer, pose, 0.5F, 0.5F, u0, v0, colour);
@@ -118,7 +115,6 @@ public final class MoltenFireOverlay {
                 poseStack.popPose();
             }
         } finally {
-            mc.gameRenderer.lightTexture().turnOffLightLayer();
             RenderSystem.setShaderFogStart(fogStart);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             RenderSystem.disableBlend();
@@ -128,6 +124,6 @@ public final class MoltenFireOverlay {
     }
 
     private static void vertex(BufferBuilder buffer, Matrix4f pose, float x, float y, float u, float v, Vector3f colour) {
-        buffer.addVertex(pose, x, y, -0.5F).setColor(colour.x, colour.y, colour.z, 0.9F).setUv(u, v).setLight(LightTexture.FULL_BRIGHT);
+        buffer.addVertex(pose, x, y, -0.5F).setUv(u, v).setColor(colour.x, colour.y, colour.z, 0.9F);
     }
 }
