@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "forge:separate_transforms",
   "textures": {
-    "layer0": "create_weaponry:item/stone_glaive_gui"
+    "layer0": "create_weaponry:item/weapons/glaive/stone"
   },
   "base": {
     "parent": "create_weaponry:item/stone_glaive_handheld"
