@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "forge:separate_transforms",
   "textures": {
-    "layer0": "create_weaponry:item/aquite_mace_gui"
+    "layer0": "create_weaponry:item/weapons/mace/aquite"
   },
   "base": {
     "parent": "create_weaponry:item/aquite_mace_handheld"
