@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "forge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/copper_glaive_gui"
+    "layer0": "create_wt:item/weapons/glaive/copper"
   },
   "base": {
     "parent": "create_wt:item/copper_glaive_handheld"

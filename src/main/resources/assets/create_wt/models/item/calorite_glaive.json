@@ -2,7 +2,7 @@
   "parent": "minecraft:item/handheld",
   "loader": "forge:separate_transforms",
   "textures": {
-    "layer0": "create_wt:item/calorite_glaive_gui"
+    "layer0": "create_wt:item/weapons/glaive/calorite"
   },
   "base": {
     "parent": "create_wt:item/calorite_glaive_handheld"
