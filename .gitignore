@@ -25,3 +25,6 @@ libs
 # Files from Forge MDK
 forge*changelog.txt
 .DS_Store
+
+# Dev run folders
+runs/
