@@ -207,6 +207,20 @@ The second part scanned every model json under `assets/create_wt/models` for `cr
 
 ## Still to do / not done
 
-- Headless dev server run: in progress, results appended below when done.
 - JEI and creative tab hiding is client side. It was compiled and packaged, not seen working. Left for Zach's in-game test (no Blue Skies installed: Blue Skies heads, weapons, buckets and molten metals should be gone from both creative tabs and JEI).
+- Blue Skies dev-runtime check: not possible. Blue Skies has no NeoForge 1.21.1 build (Modrinth API, project blue-skies, newest NeoForge version is 1.3.32 for 1.20.4). So the guarded recipes were not seen loading with Blue Skies present.
 - The molten blockstate warnings only appear on a client. Not reproduced or seen fixed here. Left for the in-game test: the client log should have no `create_wt:blockstates/molten_*` warnings.
+
+## Headless dev server (no optional mods)
+
+`./gradlew runServer` from the fix branch head (5c36069), Java 21, flat world, only create_wt loaded (`Create Weaponry Tinkering 1.0.11 (create_wt)` in the mod list). Reached `Done (7.499s)!`, `Loaded 1360 recipes`.
+
+```
+$ grep -E '(WARN|ERROR)' server.log | grep -iE 'create_wt|create_weaponry'
+(no output)
+count=0
+```
+
+The other 14 WARN/ERROR lines are vanilla/dev environment noise: teleport command ambiguity (5), offline mode notice (4), Yggdrasil key fetch (no internet auth), missing server.properties on first read, JarJar mixinextras dev notice, dev assets URL.
+
+The server did not accept `stop` through Gradle's stdin, so it was ended by stopping its own process (PID I started); Gradle then printed BUILD FAILED for runServer. That is from the stop, not the mod.
