@@ -117,3 +117,58 @@ src/main/java/net/celsiusqc/create_weaponry/client/MoltenFireOverlay.java:166:  
 src/main/java/net/celsiusqc/create_weaponry/client/MoltenFireOverlay.java:168:            TextureAtlasSprite sprite = ModelBakery.FIRE_1.sprite();
 src/main/java/net/celsiusqc/create_weaponry/client/MoltenFireOverlay.java:169:            RenderSystem.setShaderTexture(0, sprite.atlas().location());
 ```
+
+GLSL compile check (glslangValidator, GLSL 150 core, both pass):
+```
+$ glslangValidator -S vert molten_fire.vsh
+exit 0
+$ glslangValidator -S frag molten_fire.fsh
+exit 0
+```
+Result: molten_fire.json has exactly the same keys, attributes (Position, Color, UV0), sampler (Sampler0) and uniforms (ModelViewMat, ProjMat, ColorModulator) as vanilla 1.19.2 position_color_tex.json; the vsh/fsh use only those. Vertex format in code is DefaultVertexFormat.POSITION_COLOR_TEX, same as vanilla renderFire.
+
+### 4. Dedicated server (runServer): NOT reached "Done"
+The dev server stops during mod loading, before any code of this mod runs. This is a dev setup limit that already exists on the base branch, not caused by this change:
+```
+[20:23:22] [main/ERROR] [ne.mi.fm.lo.ModSorter/LOADING]: Missing or unsupported mandatory dependencies:
+	Mod ID: 'create', Requested by: 'create_weaponry', Expected range: '[0.5.0.i,)', Actual version: '[MISSING]'
+	Mod ID: 'create', Requested by: 'cp_tweaks', Expected range: '[0.5.0.i,)', Actual version: '[MISSING]'
+net.minecraftforge.fml.ModLoadingException: Mod ?ecp_tweaks?r requires ?6alexsmobs?r ?o1.21.1 or above?r
+	Failure message: Mod cp_tweaks requires alexsmobs 1.21.1 or above
+		                                                  |Forge                         |forge                         |43.2.11             |NONE      |Manifest: NOSIGNATURE[20:23:28] [main/ERROR] [minecraft/Main]: Failed to start the minecraft server
+	Mod ?ecp_tweaks?r requires ?6alexsmobs?r ?o1.21.1 or above?r
+gradle exit 1
+```
+Why: build.gradle on this line only puts cp_tweaks on the dev classpath. Create is commented out, and cp_tweaks itself declares mandatory blue_skies, ad_astra, create and alexsmobs 1.21.1+ (read from its mods.toml). The build.gradle comments say several of those break local deobf. Pulling in about 10 extra mods with a test-only build.gradle rewrite was out of scope, so this was not done.
+
+Static proof instead that no client class can load on a dedicated server (javap -v over every class in the built jar):
+```
+$ javap -v on every class in the jar; classes that reference net/celsiusqc/create_weaponry/client/*:
+  net/celsiusqc/create_weaponry/client/MoltenFireOverlay.class
+  net/celsiusqc/create_weaponry/client/MoltenFireShader.class
+$ classes that reference net/minecraft/client/* or com/mojang/blaze3d/*:
+  net/celsiusqc/create_weaponry/CreateWeaponry$ClientModEvents.class
+  net/celsiusqc/create_weaponry/client/MoltenFireOverlay.class
+  net/celsiusqc/create_weaponry/client/MoltenFireShader.class
+  net/celsiusqc/create_weaponry/fluid/BaseFluidType$1.class
+MoltenFireOverlay: @Mod.EventBusSubscriber(modid="create_weaponry", bus=FORGE, value=[Dist.CLIENT])
+MoltenFireShader:  @Mod.EventBusSubscriber(modid="create_weaponry", bus=MOD,   value=[Dist.CLIENT])
+```
+- Only the two new classes reference each other; no common class references net.celsiusqc.create_weaponry.client.
+- FML registers @EventBusSubscriber classes from the scan data and skips ones whose value does not include the running side, without loading the class. On a dedicated server both are skipped.
+- CreateWeaponry$ClientModEvents and BaseFluidType$1 (client extensions inside initializeClient) also touch client classes; both are pre-existing and unchanged.
+
+### 5. Dev client (runClient): NOT run
+Same mod loading stop as the server (create and cp_tweaks' own dependencies missing in the dev classpath), so the title screen cannot be reached. Xvfb and Mesa are available in the sandbox; the blocker is the missing mods, not graphics. The visual was NOT seen. Needs an in-game check by Zach.
+
+## Not done and why
+- runServer to "Done" and runClient to title: blocked by missing dev dependencies (above).
+- Shader load at runtime not proven in a log. Guarded: any error while loading is caught, logged ("Could not load the molten fire shader..."), and vanilla fire is used.
+- Network: modmaven.dev (declared in build.gradle) is refused by the cloud network (HTTP 403). Not needed; build succeeds without it.
+- Branch note: the session default branch (claude/...) was not used; work is on feat/tinted-fire-weaponry-1.19.2-forge as asked.
+
+## In game checklist for Zach
+1. Jump into each molten metal: on screen fire is that metal's colour (table above), flames shaped like vanilla, no coloured box.
+2. Jump out while burning: fire stays coloured until it goes out, no orange flash.
+3. Then walk into vanilla fire or lava: normal orange fire.
+4. Fresh world, never touch molten metal, stand in fire/lava: normal orange fire.
