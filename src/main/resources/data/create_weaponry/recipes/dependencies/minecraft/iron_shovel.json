@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {
+      "type": "create_weaponry:config",
+      "config": "enableVanillaRecipeOverwrite"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create_weaponry:handle"
+    },
+    {
+      "item": "create_weaponry:iron_shovel_head"
+    }
+  ],
+  "result": {
+    "item": "minecraft:iron_shovel"
+  }
+}

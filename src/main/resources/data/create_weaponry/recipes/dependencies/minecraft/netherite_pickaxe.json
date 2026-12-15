@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "create_weaponry:config",
+      "config": "enableVanillaRecipeOverwrite"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
