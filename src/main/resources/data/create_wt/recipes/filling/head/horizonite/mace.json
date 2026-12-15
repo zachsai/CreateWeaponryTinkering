@@ -2,6 +2,10 @@
   "type": "create:filling",
   "conditions": [
     {
+      "type": "forge:mod_loaded",
+      "modid": "blue_skies"
+    },
+    {
       "type": "create_wt:config",
       "config": "feature.enableMaces"
     }

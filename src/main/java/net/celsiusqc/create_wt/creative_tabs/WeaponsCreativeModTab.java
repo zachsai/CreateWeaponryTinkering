@@ -1,6 +1,7 @@
 package net.celsiusqc.create_wt.creative_tabs;
 
 import net.celsiusqc.create_wt.CreateWeaponryTinkering;
+import net.celsiusqc.create_wt.compat.OptionalMods;
 import net.celsiusqc.create_wt.config.CreateWeaponryTinkeringConfig;
 import net.celsiusqc.create_wt.items.*;
 import net.celsiusqc.create_wt.items.custom.Glaives;
@@ -61,7 +62,7 @@ public class WeaponsCreativeModTab {
                             if (BuiltInRegistries.ITEM.getOrCreateTag(steelTagKey).size() > 0 ) {
                                 pOutput.accept(Glaives.STEEL_GLAIVE_HEAD.get());
                             }
-                            if (BuiltInRegistries.ITEM.getOrCreateTag(aquiteTagKey).size() > 0 ) {
+                            if (OptionalMods.isBlueSkiesLoaded()) {
                                 pOutput.accept(Glaives.HORIZONITE_GLAIVE_HEAD.get());
                                 pOutput.accept(Glaives.AQUITE_GLAIVE_HEAD.get());
                                 pOutput.accept(Glaives.PYROPE_GLAIVE_HEAD.get());
@@ -87,7 +88,7 @@ public class WeaponsCreativeModTab {
                             if (BuiltInRegistries.ITEM.getOrCreateTag(steelTagKey).size() > 0 ) {
                                 pOutput.accept(Katanas.STEEL_KATANA_HEAD.get());
                             }
-                            if (BuiltInRegistries.ITEM.getOrCreateTag(aquiteTagKey).size() > 0 ) {
+                            if (OptionalMods.isBlueSkiesLoaded()) {
                                 pOutput.accept(Katanas.HORIZONITE_KATANA_HEAD.get());
                                 pOutput.accept(Katanas.AQUITE_KATANA_HEAD.get());
                                 pOutput.accept(Katanas.PYROPE_KATANA_HEAD.get());
@@ -112,7 +113,7 @@ public class WeaponsCreativeModTab {
                             if (BuiltInRegistries.ITEM.getOrCreateTag(steelTagKey).size() > 0 ) {
                                 pOutput.accept(Hammers.STEEL_HAMMER_HEAD.get());
                             }
-                            if (BuiltInRegistries.ITEM.getOrCreateTag(aquiteTagKey).size() > 0 ) {
+                            if (OptionalMods.isBlueSkiesLoaded()) {
                                 pOutput.accept(Hammers.HORIZONITE_HAMMER_HEAD.get());
                                 pOutput.accept(Hammers.AQUITE_HAMMER_HEAD.get());
                                 pOutput.accept(Hammers.PYROPE_HAMMER_HEAD.get());
@@ -138,7 +139,7 @@ public class WeaponsCreativeModTab {
                             if (BuiltInRegistries.ITEM.getOrCreateTag(steelTagKey).size() > 0 ) {
                                 pOutput.accept(Maces.STEEL_MACE_HEAD.get());
                             }
-                            if (BuiltInRegistries.ITEM.getOrCreateTag(aquiteTagKey).size() > 0 ) {
+                            if (OptionalMods.isBlueSkiesLoaded()) {
                                 pOutput.accept(Maces.HORIZONITE_MACE_HEAD.get());
                                 pOutput.accept(Maces.AQUITE_MACE_HEAD.get());
                                 pOutput.accept(Maces.PYROPE_MACE_HEAD.get());
@@ -167,7 +168,7 @@ public class WeaponsCreativeModTab {
                             if (BuiltInRegistries.ITEM.getOrCreateTag(steelTagKey).size() > 0 ) {
                                 pOutput.accept(Glaives.STEEL_GLAIVE.get());
                             }
-                            if (BuiltInRegistries.ITEM.getOrCreateTag(aquiteTagKey).size() > 0 ) {
+                            if (OptionalMods.isBlueSkiesLoaded()) {
                                 pOutput.accept(Glaives.HORIZONITE_GLAIVE.get());
                                 pOutput.accept(Glaives.AQUITE_GLAIVE.get());
                                 pOutput.accept(Glaives.PYROPE_GLAIVE.get());
@@ -195,7 +196,7 @@ public class WeaponsCreativeModTab {
                             if (BuiltInRegistries.ITEM.getOrCreateTag(steelTagKey).size() > 0 ) {
                                 pOutput.accept(Katanas.STEEL_KATANA.get());
                             }
-                            if (BuiltInRegistries.ITEM.getOrCreateTag(aquiteTagKey).size() > 0 ) {
+                            if (OptionalMods.isBlueSkiesLoaded()) {
                                 pOutput.accept(Katanas.HORIZONITE_KATANA.get());
                                 pOutput.accept(Katanas.AQUITE_KATANA.get());
                                 pOutput.accept(Katanas.PYROPE_KATANA.get());
@@ -223,7 +224,7 @@ public class WeaponsCreativeModTab {
                             if (BuiltInRegistries.ITEM.getOrCreateTag(steelTagKey).size() > 0 ) {
                                 pOutput.accept(Hammers.STEEL_HAMMER.get());
                             }
-                            if (BuiltInRegistries.ITEM.getOrCreateTag(aquiteTagKey).size() > 0 ) {
+                            if (OptionalMods.isBlueSkiesLoaded()) {
                                 pOutput.accept(Hammers.HORIZONITE_HAMMER.get());
                                 pOutput.accept(Hammers.AQUITE_HAMMER.get());
                                 pOutput.accept(Hammers.PYROPE_HAMMER.get());
@@ -249,7 +250,7 @@ public class WeaponsCreativeModTab {
                             if (BuiltInRegistries.ITEM.getOrCreateTag(steelTagKey).size() > 0 ) {
                                 pOutput.accept(Maces.STEEL_MACE.get());
                             }
-                            if (BuiltInRegistries.ITEM.getOrCreateTag(aquiteTagKey).size() > 0 ) {
+                            if (OptionalMods.isBlueSkiesLoaded()) {
                                 pOutput.accept(Maces.HORIZONITE_MACE.get());
                                 pOutput.accept(Maces.AQUITE_MACE.get());
                                 pOutput.accept(Maces.PYROPE_MACE.get());

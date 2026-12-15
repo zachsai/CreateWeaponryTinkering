@@ -2,6 +2,10 @@
   "type": "minecraft:crafting_shapeless",
   "conditions": [
     {
+      "type": "forge:mod_loaded",
+      "modid": "blue_skies"
+    },
+    {
       "type": "create_wt:config",
       "config": "feature.enableGlaives"
     }
