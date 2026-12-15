@@ -11,22 +11,32 @@ import com.mojang.math.Matrix4f;
 import com.mojang.math.Vector3f;
 import net.celsiusqc.create_weaponry.CreateWeaponry;
 import net.celsiusqc.create_weaponry.fluid.BaseFluidType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.client.event.RenderBlockScreenEffectEvent;
 import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 /** Client only: while you burn inside one of this mod's molten metals, the on-screen fire takes that metal's colour. */
 @Mod.EventBusSubscriber(modid = CreateWeaponry.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -34,16 +44,69 @@ public final class MoltenFireOverlay {
     /** How far the fluid colour is mixed toward white so the flames stay bright and readable. */
     private static final float LIGHTEN = 0.25f;
 
+    /**
+     * The last molten metal each player was in, kept while they are still burning from it, so the fire keeps its
+     * colour after they climb out instead of flashing back to the orange vanilla fire. Client side only.
+     */
+    private static final Map<UUID, BaseFluidType> LAST_MOLTEN = new HashMap<>();
+
     private MoltenFireOverlay() {}
 
     @SubscribeEvent
     public static void onBlockScreenEffect(RenderBlockScreenEffectEvent event) {
         if (event.getOverlayType() != RenderBlockScreenEffectEvent.OverlayType.FIRE) return;
-        BaseFluidType molten = findMoltenFluid(event.getPlayer());
+        BaseFluidType molten = moltenFireSource(event.getPlayer());
         if (molten == null) return; // normal fire and vanilla lava stay vanilla
         if (MoltenFireShader.get() == null) return; // shader failed to load: fall back to the normal fire
         event.setCanceled(true);
         renderFire(event.getPoseStack(), colourOf(molten));
+    }
+
+    /** Keeps the memory up to date every tick, so it is cleared as soon as the player stops burning. */
+    @SubscribeEvent
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        Player player = Minecraft.getInstance().player;
+        if (player != null) moltenFireSource(player);
+    }
+
+    @SubscribeEvent
+    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        LAST_MOLTEN.clear();
+    }
+
+    /**
+     * The molten metal whose colour the player's fire should take, or null for the normal fire. While the player is
+     * in a molten metal that metal is used and remembered. Once out of it, the remembered metal is kept for as long as
+     * the player is still burning, and forgotten when they stop burning, touch vanilla lava or fire, or get wet.
+     */
+    @Nullable
+    static BaseFluidType moltenFireSource(Player player) {
+        UUID id = player.getUUID();
+        BaseFluidType now = findMoltenFluid(player);
+        if (now != null) {
+            LAST_MOLTEN.put(id, now);
+            return now;
+        }
+        if (!player.isOnFire() || player.isInWaterOrBubble() || touchesVanillaFireLavaOrWater(player)) {
+            LAST_MOLTEN.remove(id);
+            return null;
+        }
+        return LAST_MOLTEN.get(id);
+    }
+
+    /** True when the player's body touches vanilla lava, a fire block (normal or soul fire) or water. */
+    private static boolean touchesVanillaFireLavaOrWater(Player player) {
+        if (player.isInLava()) return true;
+        Level level = player.level;
+        AABB box = player.getBoundingBox().deflate(1.0E-3);
+        for (BlockPos pos : BlockPos.betweenClosed(Mth.floor(box.minX), Mth.floor(box.minY), Mth.floor(box.minZ),
+                Mth.floor(box.maxX), Mth.floor(box.maxY), Mth.floor(box.maxZ))) {
+            if (level.getBlockState(pos).is(BlockTags.FIRE)) return true;
+            FluidState fluid = level.getFluidState(pos);
+            if (fluid.is(FluidTags.LAVA) || fluid.is(FluidTags.WATER)) return true;
+        }
+        return false;
     }
 
     /** The molten fluid at the player's eyes, feet or anywhere in their body box, or null. */
