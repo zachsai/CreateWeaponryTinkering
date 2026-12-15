@@ -1,6 +1,10 @@
 {
   "neoforge:conditions": [
     {
+      "type": "neoforge:mod_loaded",
+      "modid": "blue_skies"
+    },
+    {
       "type": "create_wt:config",
       "config": "feature.enableKatanas"
     }
