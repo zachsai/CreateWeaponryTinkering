@@ -163,3 +163,62 @@ tooltips). No create_wt ERROR lines in the server log. The only stack trace is v
 Network: during the server run the cloud proxy refused runtime update checks from other dev mods to
 gh.tamaized.com, mrcrayfish.com, adastra.terrarium.earth (HTTP 403). These are in-game update checks,
 not Maven/build downloads; build and run were not affected.
+
+### 5. Dev client (runClient) under Xvfb + Mesa llvmpipe
+
+`LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew --no-daemon runClient`
+(started 20:08:56, title screen by ~20:09:35, stopped 20:15 by SIGTERM to the client JVM I started; Gradle
+then says BUILD FAILED / exit 1 only because the JVM was killed).
+
+```
+[20:09:05] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 20.1.2, 256 bits) GL version 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5, Mesa
+[15Dec2026 20:09:15.209] [modloading-worker-0/DEBUG] [net.minecraftforge.fml.javafmlmod.AutomaticEventSubscriber/LOADING]: Auto-subscribing net.celsiusqc.create_wt.client.MoltenFireShader to MOD
+[15Dec2026 20:09:15.215] [modloading-worker-0/DEBUG] [net.minecraftforge.fml.javafmlmod.AutomaticEventSubscriber/LOADING]: Auto-subscribing net.celsiusqc.create_wt.client.MoltenFireOverlay to FORGE
+```
+(The server's debug log has 0 "Auto-subscribing net.celsiusqc.create_wt.client" lines.)
+
+Shader load proof: `ShaderInstance` logs a WARN for every sampler or uniform it cannot find in a linked
+program, and our own code logs "Could not load the molten fire shader" if loading throws. In the client log:
+```
+$ grep -E "ShaderInstance/\]" latest.log | sed 's/.*Shader \([^ ]*\) .*/\1/' | sort | uniq -c
+      6 moonlight:text_alpha_color
+      1 rendertype_entity_translucent_emissive
+$ grep -ciE "molten_fire|Could not load the molten fire shader" latest.log
+0
+```
+So create_wt:molten_fire compiled and linked with all its declared samplers/uniforms (the two listed are
+another mod and vanilla, pre-existing). No create_wt shader errors, no exceptions from create_wt.
+
+ERROR lines in the client log: Yggdrasil key fetch (offline dev account), SoundSystem (no audio device in
+sandbox), and 70 JEI "Could not find a matching ingredient to remove: ... create_wt:<aquite/charoite/
+diopside/horizonite/pyrope ...>" lines. Those are the existing JEI hide-list for Blue Skies metals
+(Blue Skies is not in the dev run) and come from code this change does not touch.
+
+#### In-world check (done, screenshots in `screenshots/`, cropped to the game window)
+
+New survival world with cheats, `/effect give @s minecraft:fire_resistance 9999 0 true`, then:
+- `/setblock ~ ~ ~ create_wt:molten_gold_block` (feet in molten gold): `gold_in.png` shows the fire
+  overlay in pale gold, same two flame shapes and position as vanilla, world visible between flames
+  (no solid box).
+- `/tp @s ~3 ~ ~` out of the metal while still burning: `gold_exit_b.png` (~1.5 s after) and
+  `gold_exit_c.png` (~5.5 s after) still show the gold fire, no orange flash.
+- `/setblock ~ ~ ~ minecraft:lava`: `lava_in.png` shows normal orange vanilla fire, identical shape and
+  position (touching lava cleared the remembered metal).
+- `/setblock ~ ~ ~ create_wt:molten_diamond_block`: `diamond_in.png` shows light cyan flames.
+- `title_menu.png`: title screen, Forge 47.2.0, 19 mods loaded.
+
+Limits of this check: software renderer, one short session, only gold/diamond/lava tried; water and
+vanilla fire-block clearing paths and the shader-failure fallback were not exercised in game (they are
+covered by code reading only). Final look on real hardware is still for Zach to confirm.
+
+## Not done / notes
+
+- No PR opened, no comments, nothing uploaded. Only the two branches above were pushed.
+- Version not bumped (1.0.12, same as PR #17).
+- The fire's colour logic is the 1.21.1 one (fog colour, 25% toward white); on this branch every metal
+  uses white tint so the fog colour column above is what decides the colour.
+- Shader json gained `blend` and `attributes` blocks vs the 1.21.1 file, because 1.20.1 core shaders
+  carry them (copied from vanilla position_color_tex.json). Vertex format is POSITION_COLOR_TEX (vanilla
+  1.20.1's fire format) instead of 1.21.1's POSITION_TEX_COLOR.
+- Exit-memory choice: "enters water" uses `isInWater()` (not rain), so rain does not switch the colour
+  back to orange mid-burn.
