@@ -80,3 +80,23 @@ Molten metals no longer flood the game log with missing block model warnings
 - The original warnings are client-side (BlockStateModelLoader runs only on the client). They cannot be reproduced on a
   headless server. **The client log check is left for the in-game test; it has not been seen fixed.** To check: launch the
   client with this jar, open latest.log, search for `molten_`; expect zero "missing model for variant" lines.
+
+## Headless dev server (added after first push)
+`JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./gradlew runServer --no-daemon --args nogui` (offline mode, default world)
+
+- Attempt 1 used a flat world setting I chose (`level-type=minecraft:flat` with no generator settings). Vanilla logged
+  `No key layers in MapLike[{}]` and spawn preparation hung at 20%; stopped by the 10 minute time box. That was my
+  config, not the mod. Mod and data loading finished before the hang with 0 create_wt/create_weaponry errors.
+- Attempt 2 (default world):
+```
+[09:07:11] [Server thread/INFO] [minecraft/DedicatedServer]: Done (21.215s)! For help, type "help"
+create_wt/create_weaponry ERROR+WARN lines: 0
+```
+  The `stop` command piped in did not reach the server through Gradle, so the run ended at the 560s `timeout` (exit 124)
+  after the server had been up for several minutes. Only process involved was the one this run started; it exited.
+- Across both runs the only create_wt line at WARN or above was the normal first-run notice
+  `Configuration file .../run/config/create_wt-common.toml is not correct. Correcting` (config file did not exist yet).
+- Network: blocked hosts during the server run were update checkers of dev-only mods
+  (gh.tamaized.com, mrcrayfish.com, adastra.terrarium.earth). No Maven host was blocked; the build was unaffected.
+
+Reminder: the blockstate warnings are client only. Server success does not prove them fixed; confirm in game.
