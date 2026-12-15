@@ -130,3 +130,17 @@ mods.toml: version="1.0.7", license="All Rights Reserved"
 
 ## Not done / left for in-game test
 - Client warnings cannot be reproduced headless. The "missing model for variant" log check and the look of molten metal against glass are left for the in-game test. They have NOT been seen fixed in a real client.
+
+## Headless dev server attempt
+- Command: ./gradlew runServer --no-daemon (Java 17), eula accepted in the throwaway run folder only.
+- Result: the server did not start. Forge stopped at mod loading with:
+```
+[main/ERROR] [ne.mi.fm.lo.ModSorter/LOADING]: Missing or unsupported mandatory dependencies:
+	Mod ID: 'create', Requested by: 'create_weaponry', Expected range: '[0.5.0.i,)', Actual version: '[MISSING]'
+	Mod create_weaponry requires create 0.5.0.i or above
+	Mod cp_tweaks requires create 0.5.0.i or above
+[main/ERROR] [minecraft/Main]: Failed to start the minecraft server
+```
+- Why: build.gradle on this branch has the Create dev dependency commented out ("dev-env only, not required to build"), so the dev server has no Create mod to load. This is not caused by these fixes. I did not change build.gradle to add it, since that is outside this brief.
+- No other create_weaponry or create_wt errors appeared before that point. So a full headless server check was NOT done; it needs Create on the dev classpath or a real test server with Create installed.
+- The process exited on its own; nothing left running.
