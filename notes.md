@@ -165,7 +165,6 @@ Same mod loading stop as the server (create and cp_tweaks' own dependencies miss
 - runServer to "Done" and runClient to title: blocked by missing dev dependencies (above).
 - Shader load at runtime not proven in a log. Guarded: any error while loading is caught, logged ("Could not load the molten fire shader..."), and vanilla fire is used.
 - Network: modmaven.dev (declared in build.gradle) is refused by the cloud network (HTTP 403). Not needed; build succeeds without it.
-- Branch note: the session default branch (claude/...) was not used; work is on feat/tinted-fire-weaponry-1.19.2-forge as asked.
 
 ## In game checklist for Zach
 1. Jump into each molten metal: on screen fire is that metal's colour (table above), flames shaped like vanilla, no coloured box.
