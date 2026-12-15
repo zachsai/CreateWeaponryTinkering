@@ -1,12 +1,24 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
+  "conditions": [
     {
-      "item": "create_weaponry:handle"
-    },
-    {
-      "item": "create_weaponry:iron_shovel_head"
+      "type": "create_weaponry:config",
+      "config": "enableVanillaRecipeOverwrite",
+      "value": false
     }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "X",
+    "#",
+    "#"
   ],
   "result": {
     "item": "minecraft:iron_shovel"
