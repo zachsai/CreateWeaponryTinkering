@@ -48,7 +48,7 @@ public class ModFluidTypes {
     //Iron
     public static final ResourceLocation MOLTEN_IRON_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/iron/still");
     public static final ResourceLocation MOLTEN_IRON_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/iron/flowing");
-    public static final ResourceLocation MOLTEN_IRON_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_iron/flowing");
+    public static final ResourceLocation MOLTEN_IRON_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/iron/flowing");
 
     public static final RegistryObject<FluidType> MOLTEN_IRON_TYPE = FLUID_TYPES.register("molten_iron_fluid",
             () -> new BaseFluidType(
@@ -73,7 +73,7 @@ public class ModFluidTypes {
     //Aquite
     public static final ResourceLocation MOLTEN_AQUITE_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/aquite/still");
     public static final ResourceLocation MOLTEN_AQUITE_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/aquite/flowing");
-    public static final ResourceLocation MOLTEN_AQUITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_aquite/flowing");
+    public static final ResourceLocation MOLTEN_AQUITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/aquite/flowing");
 
     public static final RegistryObject<FluidType> MOLTEN_AQUITE_TYPE = FLUID_TYPES.register("molten_aquite_fluid",
             () -> new BaseFluidType(
@@ -98,7 +98,7 @@ public class ModFluidTypes {
     //Charoite
     public static final ResourceLocation MOLTEN_CHAROITE_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/charoite/still");
     public static final ResourceLocation MOLTEN_CHAROITE_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/charoite/flowing");
-    public static final ResourceLocation MOLTEN_CHAROITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_charoite/flowing");
+    public static final ResourceLocation MOLTEN_CHAROITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/charoite/flowing");
     public static final RegistryObject<FluidType> MOLTEN_CHAROITE_TYPE = FLUID_TYPES.register("molten_charoite_fluid",
             () -> new BaseFluidType(
                     MOLTEN_CHAROITE_STILL_RL,
@@ -122,7 +122,7 @@ public class ModFluidTypes {
     //Diopside
     public static final ResourceLocation MOLTEN_DIOPSIDE_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/diopside/still");
     public static final ResourceLocation MOLTEN_DIOPSIDE_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/diopside/flowing");
-    public static final ResourceLocation MOLTEN_DIOPSIDE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_diopside/flowing");
+    public static final ResourceLocation MOLTEN_DIOPSIDE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/diopside/flowing");
     public static final RegistryObject<FluidType> MOLTEN_DIOPSIDE_TYPE = FLUID_TYPES.register("molten_diopside_fluid",
             () -> new BaseFluidType(
                     MOLTEN_DIOPSIDE_STILL_RL,
@@ -147,7 +147,7 @@ public class ModFluidTypes {
     //Pyrope
     public static final ResourceLocation MOLTEN_PYROPE_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/pyrope/still");
     public static final ResourceLocation MOLTEN_PYROPE_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/pyrope/flowing");
-    public static final ResourceLocation MOLTEN_PYROPE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_pyrope/flowing");
+    public static final ResourceLocation MOLTEN_PYROPE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/pyrope/flowing");
     public static final RegistryObject<FluidType> MOLTEN_PYROPE_TYPE = FLUID_TYPES.register("molten_pyrope_fluid",
             () -> new BaseFluidType(
                     MOLTEN_PYROPE_STILL_RL,
@@ -173,7 +173,7 @@ public class ModFluidTypes {
     //Horizonite
     public static final ResourceLocation MOLTEN_HORIZONITE_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/horizonite/still");
     public static final ResourceLocation MOLTEN_HORIZONITE_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/horizonite/flowing");
-    public static final ResourceLocation MOLTEN_HORIZONITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_horizonite/flowing");
+    public static final ResourceLocation MOLTEN_HORIZONITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/horizonite/flowing");
     public static final RegistryObject<FluidType> MOLTEN_HORIZONITE_TYPE = FLUID_TYPES.register("molten_horizonite_fluid",
             () -> new BaseFluidType(
                     MOLTEN_HORIZONITE_STILL_RL,
@@ -199,7 +199,7 @@ public class ModFluidTypes {
     //Brass
     public static final ResourceLocation MOLTEN_BRASS_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/brass/still");
     public static final ResourceLocation MOLTEN_BRASS_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/brass/flowing");
-    public static final ResourceLocation MOLTEN_BRASS_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_brass/flowing");
+    public static final ResourceLocation MOLTEN_BRASS_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/brass/flowing");
     public static final RegistryObject<FluidType> MOLTEN_BRASS_TYPE = FLUID_TYPES.register("molten_brass_fluid",
             () -> new BaseFluidType(
                     MOLTEN_BRASS_STILL_RL,
@@ -224,7 +224,7 @@ public class ModFluidTypes {
     //Copper
     public static final ResourceLocation MOLTEN_COPPER_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/copper/still");
     public static final ResourceLocation MOLTEN_COPPER_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/copper/flowing");
-    public static final ResourceLocation MOLTEN_COPPER_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_copper/flowing");
+    public static final ResourceLocation MOLTEN_COPPER_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/copper/flowing");
     public static final RegistryObject<FluidType> MOLTEN_COPPER_TYPE = FLUID_TYPES.register("molten_copper_fluid",
             () -> new BaseFluidType(
                     MOLTEN_COPPER_STILL_RL,
@@ -249,7 +249,7 @@ public class ModFluidTypes {
     //Diamond
     public static final ResourceLocation MOLTEN_DIAMOND_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/diamond/still");
     public static final ResourceLocation MOLTEN_DIAMOND_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/diamond/flowing");
-    public static final ResourceLocation MOLTEN_DIAMOND_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_diamond/flowing");
+    public static final ResourceLocation MOLTEN_DIAMOND_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/diamond/flowing");
     public static final RegistryObject<FluidType> MOLTEN_DIAMOND_TYPE = FLUID_TYPES.register("molten_diamond_fluid",
             () -> new BaseFluidType(
                     MOLTEN_DIAMOND_STILL_RL,
@@ -274,7 +274,7 @@ public class ModFluidTypes {
     //Netherite
     public static final ResourceLocation MOLTEN_NETHERITE_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/netherite/still");
     public static final ResourceLocation MOLTEN_NETHERITE_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/netherite/flowing");
-    public static final ResourceLocation MOLTEN_NETHERITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_netherite/flowing");
+    public static final ResourceLocation MOLTEN_NETHERITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/netherite/flowing");
     public static final RegistryObject<FluidType> MOLTEN_NETHERITE_TYPE = FLUID_TYPES.register("molten_netherite_fluid",
             () -> new BaseFluidType(
                     MOLTEN_NETHERITE_STILL_RL,
@@ -299,7 +299,7 @@ public class ModFluidTypes {
     //Steel
     public static final ResourceLocation MOLTEN_STEEL_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/steel/still");
     public static final ResourceLocation MOLTEN_STEEL_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/steel/flowing");
-    public static final ResourceLocation MOLTEN_STEEL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_steel/flowing");
+    public static final ResourceLocation MOLTEN_STEEL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/steel/flowing");
     public static final RegistryObject<FluidType> MOLTEN_STEEL_TYPE = FLUID_TYPES.register("molten_steel_fluid",
             () -> new BaseFluidType(
                     MOLTEN_STEEL_STILL_RL,
@@ -324,7 +324,7 @@ public class ModFluidTypes {
     //Zinc
     public static final ResourceLocation MOLTEN_ZINC_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/zinc/still");
     public static final ResourceLocation MOLTEN_ZINC_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/zinc/flowing");
-    public static final ResourceLocation MOLTEN_ZINC_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_zinc/flowing");
+    public static final ResourceLocation MOLTEN_ZINC_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/zinc/flowing");
     public static final RegistryObject<FluidType> MOLTEN_ZINC_TYPE = FLUID_TYPES.register("molten_zinc_fluid",
             () -> new BaseFluidType(
                     MOLTEN_ZINC_STILL_RL,
@@ -349,7 +349,7 @@ public class ModFluidTypes {
     //Calorite
     public static final ResourceLocation MOLTEN_CALORITE_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/calorite/still");
     public static final ResourceLocation MOLTEN_CALORITE_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/calorite/flowing");
-    public static final ResourceLocation MOLTEN_CALORITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_calorite/flowing");
+    public static final ResourceLocation MOLTEN_CALORITE_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/calorite/flowing");
     public static final RegistryObject<FluidType> MOLTEN_CALORITE_TYPE = FLUID_TYPES.register("molten_calorite_fluid",
             () -> new BaseFluidType(
                     MOLTEN_CALORITE_STILL_RL,
@@ -374,7 +374,7 @@ public class ModFluidTypes {
     //Desh
     public static final ResourceLocation MOLTEN_DESH_STILL_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/desh/still");
     public static final ResourceLocation MOLTEN_DESH_FLOWING_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/desh/flowing");
-    public static final ResourceLocation MOLTEN_DESH_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/molten_desh/flowing");
+    public static final ResourceLocation MOLTEN_DESH_RL = new ResourceLocation(CreateWeaponryTinkering.MOD_ID, "block/fluid/desh/flowing");
     public static final RegistryObject<FluidType> MOLTEN_DESH_TYPE = FLUID_TYPES.register("molten_desh_fluid",
             () -> new BaseFluidType(
                     MOLTEN_DESH_STILL_RL,
