@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_wt:block/molten_pyrope_block"
+    }
+  }
+}

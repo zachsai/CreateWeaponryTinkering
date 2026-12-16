@@ -1,6 +1,7 @@
 package net.celsiusqc.create_wt.creative_tabs;
 
 import net.celsiusqc.create_wt.CreateWeaponryTinkering;
+import net.celsiusqc.create_wt.compat.OptionalMods;
 import net.celsiusqc.create_wt.config.CreateWeaponryTinkeringConfig;
 import net.celsiusqc.create_wt.items.*;
 import net.celsiusqc.create_wt.items.custom.Glaives;
@@ -90,8 +91,8 @@ public class ModCreativeModTab {
                         pOutput.accept(Buckets.MOLTEN_ZINC_BUCKET.get());
                         pOutput.accept(Buckets.MOLTEN_BRASS_BUCKET.get());
 
- //Accept items if aquite ingots tag is loaded
-                        if (hasAny(aquiteTagKey)) {
+ //Accept items only if Blue Skies is installed
+                        if (OptionalMods.isBlueSkiesLoaded()) {
                             pOutput.accept(Buckets.MOLTEN_AQUITE_BUCKET.get());
                             pOutput.accept(Buckets.MOLTEN_CHAROITE_BUCKET.get());
                             pOutput.accept(Buckets.MOLTEN_PYROPE_BUCKET.get());
@@ -117,7 +118,7 @@ public class ModCreativeModTab {
                         pOutput.accept(Heads.NETHERITE_AXE_HEAD.get());
                         pOutput.accept(Heads.ZINC_AXE_HEAD.get());
                         pOutput.accept(Heads.BRASS_AXE_HEAD.get());
-                        if (hasAny(aquiteTagKey)) {
+                        if (OptionalMods.isBlueSkiesLoaded()) {
                             pOutput.accept(Heads.AQUITE_AXE_HEAD.get());
                             pOutput.accept(Heads.CHAROITE_AXE_HEAD.get());
                             pOutput.accept(Heads.DIOPSIDE_AXE_HEAD.get());
@@ -141,7 +142,7 @@ public class ModCreativeModTab {
                         pOutput.accept(Heads.ZINC_HOE_HEAD.get());
                         pOutput.accept(Heads.BRASS_HOE_HEAD.get());
 
-                        if (hasAny(aquiteTagKey)) {
+                        if (OptionalMods.isBlueSkiesLoaded()) {
                             pOutput.accept(Heads.AQUITE_HOE_HEAD.get());
                             pOutput.accept(Heads.CHAROITE_HOE_HEAD.get());
                             pOutput.accept(Heads.DIOPSIDE_HOE_HEAD.get());
@@ -165,7 +166,7 @@ public class ModCreativeModTab {
                         pOutput.accept(Heads.ZINC_PICKAXE_HEAD.get());
                         pOutput.accept(Heads.BRASS_PICKAXE_HEAD.get());
 
-                        if (hasAny(aquiteTagKey)) {
+                        if (OptionalMods.isBlueSkiesLoaded()) {
                             pOutput.accept(Heads.AQUITE_PICKAXE_HEAD.get());
                             pOutput.accept(Heads.CHAROITE_PICKAXE_HEAD.get());
                             pOutput.accept(Heads.DIOPSIDE_PICKAXE_HEAD.get());
@@ -189,7 +190,7 @@ public class ModCreativeModTab {
                         pOutput.accept(Heads.ZINC_SHOVEL_HEAD.get());
                         pOutput.accept(Heads.BRASS_SHOVEL_HEAD.get());
 
-                        if (hasAny(aquiteTagKey)) {
+                        if (OptionalMods.isBlueSkiesLoaded()) {
                             pOutput.accept(Heads.AQUITE_SHOVEL_HEAD.get());
                             pOutput.accept(Heads.CHAROITE_SHOVEL_HEAD.get());
                             pOutput.accept(Heads.DIOPSIDE_SHOVEL_HEAD.get());
@@ -213,7 +214,7 @@ public class ModCreativeModTab {
                         pOutput.accept(Heads.ZINC_SWORD_HEAD.get());
                         pOutput.accept(Heads.BRASS_SWORD_HEAD.get());
 
-                        if (hasAny(aquiteTagKey)) {
+                        if (OptionalMods.isBlueSkiesLoaded()) {
                             pOutput.accept(Heads.AQUITE_SWORD_HEAD.get());
                             pOutput.accept(Heads.CHAROITE_SWORD_HEAD.get());
                             pOutput.accept(Heads.DIOPSIDE_SWORD_HEAD.get());
