@@ -17,7 +17,6 @@ public class ModFluidTypes {
     //Gold
     public static final ResourceLocation MOLTEN_GOLD_STILL_RL = new ResourceLocation(CreateWeaponry.MOD_ID, "block/fluid/gold/still");
     public static final ResourceLocation MOLTEN_GOLD_FLOWING_RL = new ResourceLocation(CreateWeaponry.MOD_ID, "block/fluid/gold/flowing");
-    public static final ResourceLocation MOLTEN_OVERLAY_RL = new ResourceLocation(CreateWeaponry.MOD_ID, "misc/in_soap_water");
 
     public static final DeferredRegister<FluidType> FLUID_TYPES =
             DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, CreateWeaponry.MOD_ID);
@@ -27,7 +26,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_GOLD_STILL_RL,
                     MOLTEN_GOLD_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_GOLD_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xeac528),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -53,7 +52,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_IRON_STILL_RL,
                     MOLTEN_IRON_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_IRON_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0x832c04),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -77,7 +76,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_AQUITE_STILL_RL,
                     MOLTEN_AQUITE_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_AQUITE_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0x84c0cd),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -100,7 +99,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_CHAROITE_STILL_RL,
                     MOLTEN_CHAROITE_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_CHAROITE_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xcabccf),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -123,7 +122,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_DIOPSIDE_STILL_RL,
                     MOLTEN_DIOPSIDE_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_DIOPSIDE_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0x80d380),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -147,7 +146,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_PYROPE_STILL_RL,
                     MOLTEN_PYROPE_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_PYROPE_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xdaafbc),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -172,7 +171,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_HORIZONITE_STILL_RL,
                     MOLTEN_HORIZONITE_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_HORIZONITE_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xd5be80),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -197,7 +196,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_BRASS_STILL_RL,
                     MOLTEN_BRASS_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_BRASS_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xc6b29a),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -221,7 +220,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_COPPER_STILL_RL,
                     MOLTEN_COPPER_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_COPPER_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xe4af9d),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -245,7 +244,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_DIAMOND_STILL_RL,
                     MOLTEN_DIAMOND_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_DIAMOND_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xa2e0db),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -269,7 +268,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_NETHERITE_STILL_RL,
                     MOLTEN_NETHERITE_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_NETHERITE_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xa6a5a6),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -293,7 +292,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_STEEL_STILL_RL,
                     MOLTEN_STEEL_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_STEEL_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xb4b5b7),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -317,7 +316,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_ZINC_STILL_RL,
                     MOLTEN_ZINC_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_ZINC_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xb4b6ae),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -341,7 +340,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_CALORITE_STILL_RL,
                     MOLTEN_CALORITE_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_CALORITE_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xc8989b),  //Values are divided by 255
                     FluidType.Properties.create()
@@ -365,7 +364,7 @@ public class ModFluidTypes {
             () -> new BaseFluidType(
                     MOLTEN_DESH_STILL_RL,
                     MOLTEN_DESH_FLOWING_RL,
-                    MOLTEN_OVERLAY_RL,
+                    MOLTEN_DESH_FLOWING_RL,
                     0xFFFFFFFF,
                     colorVecFromHex(0xd9bd9d),  //Values are divided by 255
                     FluidType.Properties.create()
