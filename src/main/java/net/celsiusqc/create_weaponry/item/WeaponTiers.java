@@ -1,6 +1,5 @@
 package net.celsiusqc.create_weaponry.item;
 
-import net.celsiusqc.cp_tweaks.item.ModItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Tier;
