@@ -44,7 +44,7 @@ ordering="AFTER"
 side="BOTH"
 [[dependencies.create_weaponry]]
 modId="cp_tweaks"
-mandatory=true
+mandatory=false
 versionRange="[1.0.6,)"
 ordering="AFTER"
 side="BOTH"
